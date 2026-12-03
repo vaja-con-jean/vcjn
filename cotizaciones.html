@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0F3D3F">
+
+    <title>Viaja con Jean | Gestión de cotizaciones</title>
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="css/cotizaciones.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/cotizaciones.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =====================================
+         ENCABEZADO
+    ====================================== -->
+
+    <header class="topbar">
+
+        <div>
+
+            <a href="admin.html" class="back-link">
+                ← Volver al panel
+            </a>
+
+            <h1>Centro de cotizaciones</h1>
+
+            <p>
+                Gestión y creación de propuestas de viaje
+            </p>
+
+        </div>
+
+        <span class="status">
+            Sistema de cotizaciones
+        </span>
+
+    </header>
+
+
+    <main class="workspace">
+
+        <!-- =====================================
+             COLUMNA IZQUIERDA
+             FORMULARIO
+        ====================================== -->
+
+        <section class="editor-form">
+
+            <div class="section-title">
+
+                <span>01 / INFORMACIÓN</span>
+
+                <h2>Nueva cotización</h2>
+
+                <p>
+                    Completa los datos para preparar una propuesta.
+                </p>
+
+            </div>
+
+
+            <!-- ACCESO AL HISTORIAL -->
+
+            <button
+                type="button"
+                id="goToHistory"
+                class="secondary-button"
+            >
+                📁 Ver cotizaciones guardadas
+            </button>
+
+
+            <!-- INFORMACIÓN DEL CLIENTE -->
+
+            <div class="form-card">
+
+                <h3>Información del cliente</h3>
+
+                <div class="field">
+
+                    <label for="clientName">
+                        Nombre del cliente
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clientName"
+                        placeholder="Nombre completo"
+                    >
+
+                </div>
+
+
+                <div class="field-grid">
+
+                    <div class="field">
+
+                        <label for="clientEmail">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="clientEmail"
+                            placeholder="correo@ejemplo.com"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="clientPhone">
+                            Teléfono
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="clientPhone"
+                            placeholder="Teléfono"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="quoteNumber">
+                        Número de cotización
+                    </label>
+
+                    <input
+                        type="text"
+                        id="quoteNumber"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMACIÓN DEL VIAJE -->
+
+            <div class="form-card">
+
+                <h3>Información del viaje</h3>
+
+                <div class="field">
+
+                    <label for="destination">
+                        Destino
+                    </label>
+
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Ej. París, Francia"
+                    >
+
+                </div>
+
+
+                <div class="field-grid">
+
+                    <div class="field">
+
+                        <label for="departure">
+                            Fecha de salida
+                        </label>
+
+                        <input
+                            type="date"
+                            id="departure"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="returnDate">
+                            Fecha de regreso
+                        </label>
+
+                        <input
+                            type="date"
+                            id="returnDate"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="field-grid">
+
+                    <div class="field">
+
+                        <label for="adults">
+                            Adultos
+                        </label>
+
+                        <input
+                            type="number"
+                            id="adults"
+                            min="0"
+                            value="2"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="children">
+                            Menores
+                        </label>
+
+                        <input
+                            type="number"
+                            id="children"
+                            min="0"
+                            value="0"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONEDA Y TIPO DE CAMBIO -->
+
+            <div class="form-card">
+
+                <h3>Moneda y tipo de cambio</h3>
+
+                <div class="field">
+
+                    <label for="currency">
+                        Moneda de cotización
+                    </label>
+
+                    <select id="currency">
+
+                        <option value="MXN">
+                            Pesos mexicanos (MXN)
+                        </option>
+
+                        <option value="USD">
+                            Dólares estadounidenses (USD)
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="exchangeRate">
+                        Tipo de cambio (MXN por 1 USD)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="exchangeRate"
+                        value="18.00"
+                        min="0.01"
+                        step="0.01"
+                    >
+
+                </div>
+
+
+                <p class="helper">
+                    El tipo de cambio es editable.
+                </p>
+
+            </div>
+
+
+            <!-- SERVICIOS -->
+
+            <div class="form-card">
+
+                <h3>Servicios y precios</h3>
+
+                <div id="servicesContainer">
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="addService"
+                    class="secondary-button"
+                >
+                    + Agregar servicio
+                </button>
+
+
+                <div class="field">
+
+                    <label for="taxRate">
+                        Impuesto (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="taxRate"
+                        value="0"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- CONDICIONES -->
+
+            <div class="form-card">
+
+                <h3>Condiciones y observaciones</h3>
+
+                <div class="field">
+
+                    <label for="validity">
+                        Vigencia de la cotización
+                    </label>
+
+                    <input
+                        type="text"
+                        id="validity"
+                        value="7 días naturales"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="notes">
+                        Notas para el cliente
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        rows="4"
+                        placeholder="Información adicional..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="paymentTerms">
+                        Condiciones de pago
+                    </label>
+
+                    <textarea
+                        id="paymentTerms"
+                        rows="3"
+                        placeholder="Anticipo, liquidación y condiciones..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCIONES DEL DOCUMENTO -->
+
+            <div class="form-card">
+
+                <h3>Administrar cotización</h3>
+            <div class="field">
+                <label for="quoteStatus">
+                  Estado de la cotización
+                </label>
+                <select id="quoteStatus">
+                    <option vale="Pendiente">
+                        Pendiente
+                        </option>
+                        <option vale="Confirmada">
+                            Confirmada (Reservacion)
+                            </option>
+                            <option vale="Reservada">
+                                Reservada
+                               </option>
+                                </select>
+            </div>
+                <button
+                    type="button"
+                    id="updatePreview"
+                    class="secondary-button"
+                >
+                    Actualizar vista previa
+                </button>
+
+
+                <div class="quote-actions">
+
+                    <button
+                        type="button"
+                        id="saveQuote"
+                        class="primary-button"
+                    >
+                        Guardar cotización
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="newQuote"
+                        class="secondary-button"
+                    >
+                        + Nueva cotización
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 HISTORIAL
+            ================================== -->
+
+            <div
+                class="form-card"
+                id="quoteHistory"
+            >
+
+                <h3>Historial de cotizaciones</h3>
+
+                <p class="helper">
+                    Consulta, busca, edita o elimina tus documentos.
+                </p>
+
+
+                <div class="field">
+
+                    <label for="searchQuotes">
+                        Buscar cotización
+                    </label>
+
+                    <input
+                        type="search"
+                        id="searchQuotes"
+                        placeholder="Cliente, destino o folio..."
+                    >
+
+                </div>
+
+
+                <div id="quotesList">
+
+                    <p>
+                        Todavía no hay cotizaciones guardadas.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             COLUMNA DERECHA
+             VISTA PREVIA DEL PDF
+        ====================================== -->
+
+        <section class="preview-section">
+
+            <div class="preview-heading">
+
+                <div>
+
+                    <span>02 / DOCUMENTO</span>
+
+                    <h2>Vista previa</h2>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="printPDF"
+                    class="pdf-button"
+                >
+                    Exportar PDF
+                </button>
+
+            </div>
+
+
+            <!-- DOCUMENTO -->
+
+            <article
+                class="document"
+                id="quoteDocument"
+            >
+
+                <!-- MARCA DE AGUA -->
+                <div class="document-watermark" aria-hidden="true">
+                    <img src="imagenes/logo-vcj.jpeg" alt="">
+                </div>
+
+
+                <!-- ENCABEZADO CON LOGO -->
+
+                <div class="document-header">
+
+                    <div class="document-brand-wrap">
+
+                        <img
+                            src="imagenes/logo-vcj.jpeg"
+                            alt="Logo Viaja con Jean"
+                            class="document-logo"
+                        >
+
+                        <div>
+
+                            <div class="document-brand">
+                                VIAJA CON JEAN
+                            </div>
+
+                            <p class="document-subtitle">
+                                EXPERIENCIAS QUE SE CONVIERTEN EN RECUERDOS
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-label">
+
+                        PROPUESTA DE VIAJE
+
+                        <strong id="previewNumber">
+                            VCJ-001
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INTRODUCCIÓN -->
+
+                <div class="document-intro">
+
+                    <p class="eyebrow">
+                        TU PRÓXIMA EXPERIENCIA COMIENZA AQUÍ
+                    </p>
+
+                    <h1
+                        id="previewDestination"
+                        contenteditable="true"
+                    >
+                        Tu próximo destino
+                    </h1>
+
+                    <p id="previewGreeting">
+                        Hemos preparado esta propuesta especialmente para ti.
+                    </p>
+
+                </div>
+
+
+
+                <!-- INFORMACIÓN DEL CLIENTE -->
+
+                <div class="document-details">
+
+                    <div>
+
+                        <span>PREPARADO PARA</span>
+
+                        <strong
+                            id="previewClient"
+                            contenteditable="true"
+                        >
+                            Nombre del cliente
+                        </strong>
+
+                        <small id="previewEmail">
+                            Correo electrónico
+                        </small>
+
+                        <small id="previewPhone">
+                            Teléfono
+                        </small>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>FECHAS DEL VIAJE</span>
+
+                        <strong id="previewDates">
+                            Por definir
+                        </strong>
+
+                        <small id="previewPassengers">
+                            2 adultos · 0 menores
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SERVICIOS -->
+
+                <div class="document-services">
+
+                    <h3>
+                        Tu experiencia incluye
+                    </h3>
+
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>CONCEPTO</th>
+
+                                <th>CANT.</th>
+
+                                <th>PRECIO</th>
+
+                                <th>TOTAL</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="previewServices">
+
+                            <tr>
+
+                                <td>Servicio de viaje</td>
+
+                                <td>1</td>
+
+                                <td>$0.00</td>
+
+                                <td>$0.00</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+
+                <!-- TOTALES -->
+
+                <div class="document-total">
+
+                    <div class="total-line">
+
+                        <span>Subtotal</span>
+
+                        <strong id="previewSubtotal">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="total-line">
+
+                        <span>Impuestos</span>
+
+                        <strong id="previewTax">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="total-final">
+
+                        <span>TOTAL DE TU VIAJE</span>
+
+                        <strong id="previewTotal">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+
+                    <p id="previewCurrency">
+                        Precios expresados en MXN
+                    </p>
+
+
+                    <p id="previewEquivalent">
+                    </p>
+
+                </div>
+
+
+
+                <!-- OBSERVACIONES -->
+
+                <div class="document-notes">
+
+                    <h3>
+                        Información importante
+                    </h3>
+
+
+                    <p>
+                        Vigencia:
+
+                        <span id="previewValidity">
+                            7 días naturales
+                        </span>
+
+                    </p>
+
+
+                    <p id="previewNotes">
+                        Las observaciones de tu viaje aparecerán aquí.
+                    </p>
+
+
+                    <h3>
+                        Condiciones de pago
+                    </h3>
+
+
+                    <p id="previewPayment">
+                        Consulta las condiciones de pago con tu asesor.
+                    </p>
+
+                </div>
+
+
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="document-footer">
+
+                    VIAJA CON JEAN
+
+                    <span>
+                        CADA VIAJE, UNA NUEVA HISTORIA.
+                    </span>
+
+                </footer>
+
+
+            </article>
+
+
+            <p class="editor-tip">
+
+                La vista previa muestra el documento que podrás exportar
+                como PDF.
+
+            </p>
+
+
+        </section>
+
+    </main>
+
+
+</body>
+
+</html>

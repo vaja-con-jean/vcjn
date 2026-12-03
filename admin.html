@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Viaja con Jean | Panel</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/admin.js" defer></script>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <img
+                    src="imagenes/logo-vcj.jpeg"
+                    alt="Logo Viaja con Jean"
+                    class="sidebar-logo"
+                >
+                <h1>VIAJA CON JEAN</h1>
+                <p>TRAVEL MANAGEMENT</p>
+            </div>
+
+            <nav>
+                <span class="menu-label">GENERAL</span>
+
+                <a href="#inicio" class="active" data-view="dashboard">Inicio</a>
+                <a href="cotizaciones.html">Cotizaciones</a>
+                <a href="#reservaciones" data-view="reservations">Reservaciones</a>
+
+                <span class="menu-label">GESTIÓN</span>
+
+                <a href="#clientes" data-view="clients">Clientes</a>
+                <a href="#viajes" data-view="trips">Viajes</a>
+                <a href="#documentos" data-view="docs">Documentos</a>
+
+                <span class="menu-label">SISTEMA</span>
+
+                <a href="#usuarios" data-view="users">Usuarios</a>
+                <a href="#configuracion" data-view="settings">Configuración</a>
+                <a href="index.html" target="_blank">Ver sitio web ↗</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Viaja con Jean</p>
+                <small>Panel administrativo</small>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO -->
+        <main class="main">
+
+            <header class="header">
+                <div>
+                    <p class="subtitle">ADMINISTRACIÓN</p>
+                    <h2 id="pageHeading">Panel de control</h2>
+                </div>
+
+                <div class="profile">
+                    <span>Administrador</span>
+                    <div class="avatar">J</div>
+                </div>
+            </header>
+
+
+            <section class="content">
+
+                <div class="welcome">
+                    <h2>Bienvenido</h2>
+
+                    <p>
+                        Gestiona tus clientes, viajes y cotizaciones
+                        desde un solo espacio.
+                    </p>
+                </div>
+
+
+                <section class="cards">
+
+                    <article class="card">
+                        <p>Cotizaciones</p>
+                        <h3 id="statQuotes">0</h3>
+                        <small>Total registradas</small>
+                    </article>
+
+                    <article class="card">
+                        <p>Reservaciones</p>
+                        <h3 id="statReservations">0</h3>
+                        <small>Cotizaciones confirmadas</small>
+                    </article>
+
+                    <article class="card">
+                        <p>Clientes</p>
+                        <h3 id="statClients">0</h3>
+                        <small>Clientes registrados</small>
+                    </article>
+
+                    <article class="card">
+                        <p>Ingresos</p>
+                        <h3 id="statRevenue">$0.00</h3>
+                        <small id="statRevenueLabel">Total cotizado (MXN)</small>
+                    </article>
+
+                </section>
+
+
+                <!-- VISTA: ACTIVIDAD RECIENTE (INICIO) -->
+                <section class="activity" id="view-dashboard">
+
+                    <div class="activity-header">
+                        <h3>Actividad reciente</h3>
+                    </div>
+
+                    <div class="empty" id="recentActivity">
+                        <h4>Aún no hay actividad</h4>
+
+                        <p>
+                            Aquí aparecerán tus cotizaciones,
+                            clientes y reservaciones.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- VISTA: RESERVACIONES -->
+                <section class="activity" id="view-reservations" hidden>
+
+                    <div class="activity-header">
+                        <h3>Reservaciones confirmadas</h3>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input
+                            type="search"
+                            id="searchReservations"
+                            class="filter-input"
+                            placeholder="Buscar reservación por cliente, folio o destino..."
+                        >
+                    </div>
+
+                    <div class="empty" id="reservationsList">
+                        <h4>Aún no hay reservaciones confirmadas</h4>
+
+                        <p>
+                            Cambia el estado de una cotización a "Confirmada"
+                            para verla aquí.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- VISTA: CLIENTES -->
+                <section class="activity" id="view-clients" hidden>
+
+                    <div class="activity-header">
+                        <h3>Clientes registrados</h3>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input
+                            type="search"
+                            id="searchClients"
+                            class="filter-input"
+                            placeholder="Buscar cliente por nombre, correo, teléfono o destino..."
+                        >
+                    </div>
+
+                    <div class="empty" id="clientsList">
+                        <h4>Aún no hay clientes registrados</h4>
+
+                        <p>
+                            Los clientes que agregues en tus cotizaciones
+                            aparecerán aquí.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- VISTA: SECCIONES COMPLEMENTARIAS -->
+                <section class="activity" id="view-placeholder" hidden>
+
+                    <div class="activity-header">
+                        <h3 id="placeholderTitle">Sección en preparación</h3>
+                    </div>
+
+                    <div class="empty">
+                        <h4 id="placeholderSubtitle">Próximamente</h4>
+                        <p id="placeholderDesc">
+                            Esta sección está lista en el menú para conectarse en el siguiente paso.
+                        </p>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

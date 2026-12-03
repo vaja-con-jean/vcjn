@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F3D3F">
+    <meta name="description" content="Viaja con Jean — Agencia de viajes boutique: itinerarios a medida, experiencias culturales y acompañamiento cercano.">
+
+    <title>Viaja con Jean | Experiencias que se convierten en recuerdos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/site-config.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ENCABEZADO -->
+    <header class="site-header" id="siteHeader">
+        <a href="#top" class="brand" aria-label="Viaja con Jean inicio">
+            <img
+                src="imagenes/logo-vcj.jpeg"
+                alt="Logo Viaja con Jean"
+                class="brand-mark"
+                data-site-logo
+            >
+            <span class="brand-copy">
+                <strong data-site-brand>VIAJA CON JEAN</strong>
+                <small data-site-tagline>EXPERIENCIAS QUE SE CONVIERTEN EN RECUERDOS</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="#experiencias">Experiencias</a>
+            <a href="#destinos">Destinos</a>
+            <a href="#proceso">Cómo trabajamos</a>
+            <a href="#filosofia">Nosotros</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a href="admin.html" class="nav-cta">
+            Panel <span aria-hidden="true">↗</span>
+        </a>
+    </header>
+
+    <main id="top">
+
+        <!-- PORTADA PRINCIPAL (HERO) -->
+        <section class="hero">
+            <div class="hero-copy hero-stagger">
+                <span class="eyebrow"><i></i> AGENCIA BOUTIQUE DE VIAJES</span>
+                <h1>
+                    Cada viaje es una <em>historia</em> que merece vivirse sin prisas.
+                </h1>
+                <p data-site-hero-text>
+                    En <strong>Viaja con Jean</strong> diseñamos rutas a tu ritmo, conectando destinos memorables, hospitalidad cuidada y atención humana en cada etapa de tu trayecto.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#contacto" class="btn btn-green">
+                        Planear mi viaje <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#experiencias" class="text-link">Explorar experiencias</a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-seal" aria-hidden="true">VCJ</span>
+                    <span>
+                        <b>Atención personalizada de principio a fin</b>
+                        <small>Itinerarios adaptados a tu estilo, tiempos y presupuesto</small>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hero-art hero-stagger">
+                <div class="rose-disc" aria-hidden="true"></div>
+
+                <div class="hero-photo parallax-target" data-parallax="0.06">
+                    <img
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+                        alt="Costa tranquila al atardecer con aguas cristalinas"
+                        data-site-hero-img
+                    >
+                </div>
+
+                <div class="floating-note">
+                    <span class="sparkle" aria-hidden="true">✦</span>
+                    <span>
+                        <b>Acompañamiento real</b>
+                        <small>Asesoría cercana antes, durante y al regresar de tu viaje.</small>
+                    </span>
+                </div>
+
+                <div class="photo-label">
+                    <span>EDICIÓN VIAJERA · 2026</span>
+                    <span>DISEÑO A MEDIDA</span>
+                </div>
+            </div>
+
+            <span class="hero-side-note" aria-hidden="true">VIAJA CON JEAN · ESTUDIO DE VIAJES</span>
+        </section>
+
+        <!-- BUSCADOR / EXPLORADOR RÁPIDO -->
+        <section class="quick-planner" aria-label="Explorador rápido de viaje">
+            <form class="planner-bar" id="quickPlannerForm">
+                <div class="planner-field">
+                    <label for="plannerStyle">Estilo de viaje</label>
+                    <select id="plannerStyle">
+                        <option value="Escapada romántica o relax">Escapada romántica o relax</option>
+                        <option value="Cultura, ciudad y gastronomía">Cultura, ciudad y gastronomía</option>
+                        <option value="Naturaleza y aventura">Naturaleza y aventura</option>
+                        <option value="Viaje familiar o grupal">Viaje familiar o grupal</option>
+                    </select>
+                </div>
+
+                <div class="planner-field">
+                    <label for="plannerRegion">Destino o región ideal</label>
+                    <input
+                        type="text"
+                        id="plannerRegion"
+                        placeholder="Ej. Riviera Maya, Europa, Japón..."
+                    >
+                </div>
+
+                <div class="planner-field">
+                    <label for="plannerSeason">Época estimada</label>
+                    <select id="plannerSeason">
+                        <option value="Próximos meses">Próximos meses</option>
+                        <option value="Vacaciones de verano">Vacaciones de verano</option>
+                        <option value="Temporada de otoño / invierno">Temporada de otoño / invierno</option>
+                        <option value="Fecha flexible">Fecha flexible</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-green planner-submit">
+                    Solicitar propuesta →
+                </button>
+            </form>
+            <p class="planner-feedback" id="plannerFeedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- FRANJA DE COMPROMISOS -->
+        <section class="promise-strip" aria-label="Compromisos de la agencia">
+            <div data-reveal><span>01</span> Rutas pensadas a tu medida</div>
+            <div data-reveal><span>02</span> Selección cuidadosa de aliados</div>
+            <div data-reveal><span>03</span> Acompañamiento cercano y claro</div>
+            <div data-reveal><span>04</span> Recuerdos que perduran</div>
+        </section>
+
+        <!-- EXPERIENCIAS -->
+        <section id="experiencias" class="section-pad">
+            <div class="section-intro" data-reveal>
+                <div>
+                    <span class="eyebrow"><i></i> EXPERIENCIAS</span>
+                    <h2>Formas de viajar con <em>sentido y calma</em></h2>
+                </div>
+                <p>
+                    Cada propuesta nace escuchando lo que te inspira: descanso frente al mar, recorridos culturales o escapadas diseñadas para compartir.
+                </p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="experience-card" data-reveal>
+                    <div class="card-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+                            alt="Paisaje natural sereno entre montañas y agua"
+                        >
+                        <span class="card-index">01</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-kicker">ESCENARIOS NATURALES</span>
+                        <h3>Conexión y descanso</h3>
+                        <p>
+                            Destinos donde el paisaje invita a bajar el ritmo, respirar aire fresco y reconectar con lo esencial.
+                        </p>
+                        <a href="#contacto">COTIZAR ESTA EXPERIENCIA <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="experience-card card-offset card-tall" data-reveal>
+                    <div class="card-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
+                            alt="Arquitectura clásica y calles históricas con encanto"
+                        >
+                        <span class="card-index">02</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-kicker">CULTURA E HISTORIA</span>
+                        <h3>Rutas con identidad</h3>
+                        <p>
+                            Recorridos que combinan arquitectura, gastronomía local y momentos auténticos lejos de las prisas.
+                        </p>
+                        <a href="#contacto">COTIZAR ESTA EXPERIENCIA <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="experience-card" data-reveal>
+                    <div class="card-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80"
+                            alt="Lago rodeado de montañas bajo luz suave"
+                        >
+                        <span class="card-index">03</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-kicker">A TU RITMO</span>
+                        <h3>Viajes a la medida</h3>
+                        <p>
+                            Itinerarios flexibles ajustados a tus fechas, acompañantes y preferencias para que tú solo disfrutes el camino.
+                        </p>
+                        <a href="#contacto">COTIZAR ESTA EXPERIENCIA <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- DESTINOS EN MOSAICO -->
+        <section id="destinos" class="section-pad">
+            <div class="destination-heading" data-reveal>
+                <div>
+                    <span class="eyebrow"><i></i> DESTINOS INSPIRADORES</span>
+                    <h2>Horizontes que <em>despiertan</em> ganas de partir</h2>
+                </div>
+                <p>
+                    Una muestra visual del tipo de atmósferas que inspiramos en cada cotización y propuesta de viaje.
+                </p>
+            </div>
+
+            <div class="destination-mosaic">
+                <article class="destination destination-main" data-reveal>
+                    <img
+                        src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1100&q=80"
+                        alt="Playa de arena suave y aguas turquesa"
+                    >
+                    <div class="destination-caption">
+                        <span>COSTA Y HORIZONTE</span>
+                        <h3>Días de brisa y sol</h3>
+                        <p>Escapadas pensadas para descansar, celebrar y mirar el mar.</p>
+                    </div>
+                </article>
+
+                <article class="destination" data-reveal>
+                    <img
+                        src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"
+                        alt="Vista urbana clásica al atardecer"
+                    >
+                    <div class="destination-caption">
+                        <span>CIUDADES CON ALMA</span>
+                        <h3>Paseos y cafés</h3>
+                    </div>
+                </article>
+
+                <article class="destination" data-reveal>
+                    <img
+                        src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80"
+                        alt="Carretera panorámica abierta hacia el horizonte"
+                    >
+                    <div class="destination-caption">
+                        <span>NUEVOS CAMINOS</span>
+                        <h3>Aventuras compartidas</h3>
+                    </div>
+                </article>
+            </div>
+
+            <p class="destination-disclaimer">
+                * Imágenes ilustrativas de referencia para inspiración de viaje.
+            </p>
+        </section>
+
+        <!-- CÓMO TRABAJAMOS -->
+        <section id="proceso" class="section-pad process-section">
+            <div class="section-intro" data-reveal>
+                <div>
+                    <span class="eyebrow"><i></i> PROCESO DE ATENCIÓN</span>
+                    <h2>Cómo diseñamos tu <em>próxima salida</em></h2>
+                </div>
+                <p>
+                    Un método claro, transparente y cercano para que cada detalle quede resuelto antes de empacar.
+                </p>
+            </div>
+
+            <div class="process-grid">
+                <article class="process-step" data-reveal>
+                    <span class="step-num">01</span>
+                    <h3>Escuchamos tu idea</h3>
+                    <p>Conocemos tus fechas, quiénes viajan, intereses y presupuesto estimado.</p>
+                </article>
+                <article class="process-step" data-reveal>
+                    <span class="step-num">02</span>
+                    <h3>Armamos tu propuesta</h3>
+                    <p>Preparamos opciones claras con itinerario, servicios y desglose transparente.</p>
+                </article>
+                <article class="process-step" data-reveal>
+                    <span class="step-num">03</span>
+                    <h3>Confirmamos detalles</h3>
+                    <p>Ajustamos lo necesario y dejamos todo listo con acompañamiento paso a paso.</p>
+                </article>
+                <article class="process-step" data-reveal>
+                    <span class="step-num">04</span>
+                    <h3>Disfrutas el camino</h3>
+                    <p>Viajas con respaldo y seguimiento cercano en cada etapa de tu experiencia.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ESENCIA DE MARCA -->
+        <section id="filosofia" class="brand-story">
+            <div class="story-visual" data-reveal>
+                <img
+                    src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=80"
+                    alt="Preparativos de viaje sobre mesa con mapa y brújula"
+                >
+                <div class="story-stamp">
+                    <span>VCJ</span>
+                    <small>VIAJA CON JEAN</small>
+                </div>
+            </div>
+
+            <div class="story-content" data-reveal>
+                <span class="eyebrow light"><i></i> NUESTRA ESENCIA</span>
+                <h2>Viajar es coleccionar <em>momentos</em> que se quedan contigo</h2>
+                <p>
+                    Creemos que una buena planeación quita el estrés y deja espacio para lo verdaderamente importante: disfrutar el trayecto, descubrir lugares nuevos y crear memorias con quienes más quieres.
+                </p>
+
+                <div class="story-stat">
+                    <strong data-count="100" data-suffix="%">100%</strong>
+                    <span>
+                        <b>Enfoque personalizado</b>
+                        <small>Cada propuesta se adapta a quien viaja, nunca a un molde rígido.</small>
+                    </span>
+                </div>
+
+                <a href="#contacto" class="btn btn-rose">
+                    Hablar con Viaja con Jean <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- MISIÓN Y VISIÓN -->
+        <section class="section-pad">
+            <div class="section-intro centered-intro" data-reveal>
+                <div>
+                    <span class="eyebrow"><i></i> PROPÓSITO</span>
+                    <h2>Misión y Visión</h2>
+                </div>
+                <p>
+                    Los principios que guían cada recomendación, cada cotización y cada relación con nuestros viajeros.
+                </p>
+            </div>
+
+            <div class="purpose-grid">
+                <article class="purpose-card mission-card" data-reveal>
+                    <span class="purpose-number">01 / MISIÓN</span>
+                    <div class="purpose-symbol" aria-hidden="true">✈</div>
+                    <h3>Nuestra Misión</h3>
+                    <p data-site-mission>
+                        Brindar asesoría de viajes cercana, confiable y personalizada, diseñando experiencias que se adapten a los sueños, tiempos y presupuesto de cada cliente para convertir cada trayecto en un recuerdo inolvidable.
+                    </p>
+                    <span class="purpose-foot">COMPROMISO Y CERCANÍA</span>
+                </article>
+
+                <article class="purpose-card vision-card" data-reveal>
+                    <span class="purpose-number">02 / VISIÓN</span>
+                    <div class="purpose-symbol" aria-hidden="true">✦</div>
+                    <h3>Nuestra Visión</h3>
+                    <p data-site-vision>
+                        Consolidarnos como una agencia de viajes reconocida por su calidez humana, confianza y calidad en el servicio, siendo la primera opción de quienes buscan viajar con tranquilidad y propósito.
+                    </p>
+                    <span class="purpose-foot">RUMBO Y CRECIMIENTO</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- VALORES -->
+        <section class="section-pad values-section" data-reveal>
+            <div class="values-heading">
+                <span class="eyebrow"><i></i> VALORES</span>
+                <h2>Lo que define <em>cada experiencia</em></h2>
+                <p>
+                    Cinco pilares presentes en la forma en que asesoramos, acompañamos y construimos confianza.
+                </p>
+            </div>
+
+            <div class="values-list">
+                <article>
+                    <span>01</span>
+                    <div>
+                        <h3>Pasión por viajar</h3>
+                        <p>Amor genuino por descubrir lugares, culturas y formas de conectar con el mundo.</p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <div>
+                        <h3>Confianza y honestidad</h3>
+                        <p>Información clara, transparente y respaldada para decidir con seguridad.</p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <div>
+                        <h3>Atención personalizada</h3>
+                        <p>Escuchamos cada detalle para que el viaje se sienta hecho a tu medida.</p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <div>
+                        <h3>Calidez humana</h3>
+                        <p>Trato amable, cercano y empático desde el primer mensaje hasta el regreso.</p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>05</span>
+                    <div>
+                        <h3>Compromiso</h3>
+                        <p>Responsabilidad y seguimiento constante en cada etapa de la experiencia.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- TESTIMONIOS -->
+        <section class="section-pad testimonials-section">
+            <div class="section-intro" data-reveal>
+                <div>
+                    <span class="eyebrow"><i></i> TESTIMONIOS</span>
+                    <h2>Historias de quienes ya <em>viajaron</em></h2>
+                </div>
+                <p>
+                    La tranquilidad de contar con una guía clara antes y durante el viaje.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <article class="testimonial-card" data-reveal>
+                    <p>"Nos ayudaron a ordenar fechas, vuelos y hospedaje sin estrés. Todo salió fluido y disfrutamos cada día."</p>
+                    <div class="testimonial-author">
+                        <strong>Mariana G.</strong>
+                        <span>Escapada de playa</span>
+                    </div>
+                </article>
+
+                <article class="testimonial-card" data-reveal>
+                    <p>"La propuesta fue súper clara desde el inicio y siempre estuvieron atentos a nuestras dudas antes de salir."</p>
+                    <div class="testimonial-author">
+                        <strong>Carlos R.</strong>
+                        <span>Viaje cultural</span>
+                    </div>
+                </article>
+
+                <article class="testimonial-card" data-reveal>
+                    <p>"Se nota el trato cercano y el cuidado en los detalles; repetiremos sin duda para nuestra próxima salida."</p>
+                    <div class="testimonial-author">
+                        <strong>Valeria y Diego</strong>
+                        <span>Viaje en pareja</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES -->
+        <section id="faq" class="section-pad faq-section">
+            <div class="section-intro centered-intro" data-reveal>
+                <div>
+                    <span class="eyebrow"><i></i> PREGUNTAS FRECUENTES</span>
+                    <h2>Resolvemos tus <em>dudas</em></h2>
+                </div>
+            </div>
+
+            <div class="faq-list" data-reveal>
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <span>¿Cómo solicito una cotización personalizada?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-panel">
+                        <p>Puedes usar el explorador rápido de arriba o escribirnos directamente por correo o WhatsApp indicando destino, fechas aproximadas y número de viajeros.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <span>¿Los itinerarios se pueden ajustar a mi presupuesto?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-panel">
+                        <p>Sí. Diseñamos opciones flexibles y transparentes para que elijas lo que mejor se adapte a tus tiempos y presupuesto.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <span>¿Cuentan con acompañamiento durante el viaje?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-panel">
+                        <p>Acompañamos cada etapa de tu viaje para apoyarte ante cualquier ajuste, consulta o duda que surja en el camino.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CIERRE DE CONTACTO -->
+        <section id="contacto" class="closing-cta" data-reveal>
+            <div class="cta-mark" aria-hidden="true">VCJ</div>
+            <span class="eyebrow"><i></i> EMPECEMOS A PLANEAR</span>
+            <h2>Tu próxima gran historia comienza con un <em>primer paso</em></h2>
+            <p>
+                Cuéntanos qué destino tienes en mente y te ayudamos a darle forma con claridad y cercanía.
+            </p>
+            <a
+                href="mailto:contacto@viajaconjean.com?subject=Cotizaci%C3%B3n%20de%20viaje%20-%20Viaja%20con%20Jean"
+                class="btn btn-green"
+                data-site-contact-link
+            >
+                Solicitar información <span aria-hidden="true">→</span>
+            </a>
+            <small data-site-contact-email>contacto@viajaconjean.com</small>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+        <div class="brand footer-brand">
+            <img
+                src="imagenes/logo-vcj.jpeg"
+                alt="Logo Viaja con Jean"
+                class="brand-mark"
+                data-site-logo
+            >
+            <span class="brand-copy">
+                <strong data-site-brand>VIAJA CON JEAN</strong>
+                <small data-site-tagline>EXPERIENCIAS QUE SE CONVIERTEN EN RECUERDOS</small>
+            </span>
+        </div>
+
+        <p data-site-footer-quote>CADA VIAJE, UNA NUEVA HISTORIA.</p>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> <span data-site-brand>Viaja con Jean</span>. Todos los derechos reservados.</span>
+            <a href="admin.html">ACCESO ADMINISTRATIVO →</a>
+        </div>
+    </footer>
+
+    <a href="#contacto" class="floating-advisor" aria-label="Solicitar asesoría de viaje">
+        <span>✦</span> Asesoría
+    </a>
+
+</body>
+</html>
